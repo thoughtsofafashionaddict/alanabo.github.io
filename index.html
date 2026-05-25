@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALANABO — Thoughts of a Fashion Addict</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --blush: #E8C4C0;
+    --rose: #C4726B;
+    --ink: #1A1714;
+    --charcoal: #2D2926;
+    --dust: #8C7B74;
+    --pale: #FAF7F2;
+    --accent: #B85C52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--pale);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: var(--pale);
+    border-bottom: 1px solid var(--ink);
+    mix-blend-mode: normal;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 50px 60px 50px;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: 'NO.01';
+    position: absolute;
+    top: 80px; right: 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--dust);
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--blush);
+  }
+
+  .hero-excerpt {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+
+  .hero-read {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 1px solid var(--blush);
+    padding: 12px 28px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .hero-read:hover {
+    background: var(--blush);
+    color: var(--ink);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 50px;
+    background: var(--cream);
+    gap: 0;
+  }
+
+  .hero-magazine-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    writing-mode: horizontal-tb;
+    margin-bottom: 30px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--dust);
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--ink);
+    padding-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dust);
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 50px 20px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.2;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--dust);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .articles-grid {
+    display: grid;
+    padding: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-1-2 { grid-template-columns: 1fr 2fr; }
+  .grid-2-1 { grid-template-columns: 2fr 1fr; }
+
+  /* ── ARTICLE CARD ── */
+  .article-card {
+    padding: 48px 44px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    cursor: pointer;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .article-card:last-child { border-right: none; }
+  .article-card:nth-child(3n) { border-right: none; }
+
+  .article-card:hover { background: var(--cream); }
+
+  .article-card.dark {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  .article-card.dark:hover { background: var(--ink); }
+
+  .article-card.blush-bg {
+    background: var(--blush);
+  }
+
+  .article-card.blush-bg:hover { background: var(--rose); color: var(--cream); }
+
+  .card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .dark .card-tag { color: var(--blush); }
+  .blush-bg .card-tag { color: var(--charcoal); }
+
+  .card-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--dust);
+    margin-bottom: 14px;
+  }
+
+  .dark .card-date { color: rgba(245,240,232,0.5); }
+  .blush-bg .card-date { color: var(--charcoal); }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.55rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: inherit;
+  }
+
+  .card-title.large {
+    font-size: 2.2rem;
+  }
+
+  .card-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .dark .card-title em { color: var(--blush); }
+
+  .card-excerpt {
+    font-size: 1rem;
+    line-height: 1.65;
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+
+  .dark .card-excerpt { color: rgba(245,240,232,0.7); }
+  .blush-bg .card-excerpt { color: var(--charcoal); }
+
+  .card-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .dark .card-link { color: var(--cream); }
+  .blush-bg .card-link { color: var(--charcoal); }
+
+  .card-num {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--dust);
+    opacity: 0.5;
+  }
+
+  /* ── PULLQUOTE BLOCK ── */
+  .pullquote-block {
+    padding: 70px 80px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    position: relative;
+  }
+
+  .pullquote-block::before {
+    content: '❝';
+    font-size: 5rem;
+    color: var(--blush);
+    opacity: 0.3;
+    position: absolute;
+    top: 30px; left: 60px;
+    line-height: 1;
+    font-family: serif;
+  }
+
+  .pullquote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.35;
+    max-width: 780px;
+    margin: 0 auto 24px;
+  }
+
+  .pullquote-attr {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid var(--ink);
+    border-top: 1px solid var(--ink);
+    background: var(--cream);
+    padding: 14px 0;
+  }
+
+  .marquee-inner {
+    display: flex;
+    gap: 60px;
+    animation: marquee 22s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    white-space: nowrap;
+  }
+
+  .marquee-item span { color: var(--accent); margin-right: 60px; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── FEATURED WIDE ── */
+  .featured-wide {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    border-bottom: 2px solid var(--ink);
+    min-height: 480px;
+  }
+
+  .featured-wide-content {
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--ink);
+  }
+
+  .featured-wide-aside {
+    padding: 70px 50px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    justify-content: center;
+  }
+
+  .aside-article {
+    border-bottom: 1px solid rgba(26,23,20,0.15);
+    padding-bottom: 28px;
+  }
+
+  .aside-article:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .aside-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .aside-excerpt {
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--dust);
+    margin-bottom: 10px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 50px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    border-top: 2px solid var(--accent);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-style: italic;
+    color: rgba(245,240,232,0.6);
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .footer-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--blush); }
+
+  .footer-copy {
+    grid-column: 1/-1;
+    border-top: 1px solid rgba(245,240,232,0.15);
+    padding-top: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: rgba(245,240,232,0.35);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,23,20,0.92);
+    z-index: 200;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--pale);
+    max-width: 780px;
+    width: 100%;
+    padding: 70px 70px 80px;
+    position: relative;
+    margin: auto;
+    animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 24px; right: 28px;
+    background: none;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--dust);
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--accent); }
+
+  .modal-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .modal-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--dust);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 28px;
+    color: var(--ink);
+  }
+
+  .modal-divider {
+    border: none;
+    border-top: 2px solid var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .modal-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--charcoal);
+    font-weight: 300;
+  }
+
+  .modal-body p {
+    margin-bottom: 20px;
+  }
+
+  .modal-substack {
+    display: inline-block;
+    margin-top: 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--ink);
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .modal-substack:hover { background: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { padding: 50px 30px; }
+    .hero-left { padding: 80px 30px 50px; }
+    .hero-magazine-title { font-size: 4rem; }
+    .articles-grid { grid-template-columns: 1fr !important; }
+    .article-card { border-right: none; }
+    .featured-wide { grid-template-columns: 1fr; }
+    .featured-wide-content { border-right: none; border-bottom: 1px solid var(--ink); }
+    .modal { padding: 50px 30px 60px; }
+    .modal-title { font-size: 1.8rem; }
+    footer { grid-template-columns: 1fr; }
+    .section-header { padding: 30px 20px 16px; }
+    .pullquote-block { padding: 50px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Alanabo</span>
+  <ul class="nav-links">
+    <li><a href="#red-carpet">Red Carpet</a></li>
+    <li><a href="#trends">Trends</a></li>
+    <li><a href="#runway">Runway</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="https://thoughtsofafashionaddict.substack.com" target="_blank">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Latest — May 2026</span>
+    <h1 class="hero-title"><em>Mediocre</em><br>Met Monday</h1>
+    <p class="hero-excerpt">The Costume Art theme gave everyone a broad canvas — but not all of them used it well. From Emma Chamberlain's oil-paint masterpiece to Bad Bunny's prosthetic perfection, here's the full verdict.</p>
+    <a href="#" class="hero-read" onclick="openModal(0); return false;">Read the piece →</a>
+  </div>
+  <div class="hero-right">
+    <h2 class="hero-magazine-title">ALAN<br>ABO.</h2>
+    <p class="hero-subtitle">Thoughts of a Fashion Addict</p>
+    <p class="hero-meta">Vol. I — Est. 2025 — Edinburgh</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Met Gala 2026 <span>✦</span></span>
+    <span class="marquee-item">Armani's Final Bow <span>✦</span></span>
+    <span class="marquee-item">Paris Fashion Week <span>✦</span></span>
+    <span class="marquee-item">Victoria's Secret Returns <span>✦</span></span>
+    <span class="marquee-item">Miss Sixty x Bella Hadid <span>✦</span></span>
+    <span class="marquee-item">Boys Get Your Ears Pierced <span>✦</span></span>
+    <span class="marquee-item">The Traitors Style Report <span>✦</span></span>
+    <span class="marquee-item">I Love LA Review <span>✦</span></span>
+    <span class="marquee-item">CFDA Awards <span>✦</span></span>
+    <span class="marquee-item">AI in Vogue <span>✦</span></span>
+    <span class="marquee-item">Met Gala 2026 <span>✦</span></span>
+    <span class="marquee-item">Armani's Final Bow <span>✦</span></span>
+    <span class="marquee-item">Paris Fashion Week <span>✦</span></span>
+    <span class="marquee-item">Victoria's Secret Returns <span>✦</span></span>
+    <span class="marquee-item">Miss Sixty x Bella Hadid <span>✦</span></span>
+    <span class="marquee-item">Boys Get Your Ears Pierced <span>✦</span></span>
+    <span class="marquee-item">The Traitors Style Report <span>✦</span></span>
+    <span class="marquee-item">I Love LA Review <span>✦</span></span>
+    <span class="marquee-item">CFDA Awards <span>✦</span></span>
+    <span class="marquee-item">AI in Vogue <span>✦</span></span>
+  </div>
+</div>
+
+<!-- RED CARPET SECTION -->
+<div id="red-carpet" class="section-header">
+  <span class="section-label">Red Carpet & Awards</span>
+  <div class="section-line"></div>
+  <span class="section-num">01</span>
+</div>
+
+<div class="articles-grid grid-3">
+  <div class="article-card dark" onclick="openModal(9)">
+    <span class="card-num">01</span>
+    <span class="card-tag">Awards Season</span>
+    <p class="card-date">Jan 05, 2026</p>
+    <h3 class="card-title">Critics Choice Awards Hint At <em>Elegance</em> For 2026</h3>
+    <p class="card-excerpt">A stylish step-up on the red carpet: Rose Byrne in Valentino, Paul Mescal in Gucci, and a collective return to old-school glamour.</p>
+    <a href="#" class="card-link" onclick="openModal(9); return false;">Read →</a>
+  </div>
+  <div class="article-card" onclick="openModal(7)">
+    <span class="card-num">02</span>
+    <span class="card-tag">Golden Globes</span>
+    <p class="card-date">Jan 17, 2026</p>
+    <h3 class="card-title">Celebs Are Dressing More <em>Traditionally…</em> and Acting it Too?</h3>
+    <p class="card-excerpt">Emily Blunt in Louis Vuitton, A-list couples as accessories — awards season doubles down on traditional glamour.</p>
+    <a href="#" class="card-link" onclick="openModal(7); return false;">Read →</a>
+  </div>
+  <div class="article-card blush-bg" onclick="openModal(10)">
+    <span class="card-num">03</span>
+    <span class="card-tag">CFDA Awards</span>
+    <p class="card-date">Nov 17, 2025</p>
+    <h3 class="card-title">Ralph Lauren Takes <em>Gold</em> For CFDA Awards</h3>
+    <p class="card-excerpt">Ralph Lauren wins Womenswear, Thom Browne takes Menswear, and the Olsens quietly steal Accessories. A ceremony of quiet power.</p>
+    <a href="#" class="card-link" onclick="openModal(10); return false;">Read →</a>
+  </div>
+</div>
+
+<!-- PULLQUOTE -->
+<div class="pullquote-block">
+  <p class="pullquote-text">"The interpretation of 'costume' was maybe taken too literally — resulting in some looks appearing tacky rather than artistic."</p>
+  <span class="pullquote-attr">— On the 2026 Met Gala</span>
+</div>
+
+<!-- TRENDS SECTION -->
+<div id="trends" class="section-header">
+  <span class="section-label">Trend Reports</span>
+  <div class="section-line"></div>
+  <span class="section-num">02</span>
+</div>
+
+<!-- Featured wide: Measure Up + sidebar -->
+<div class="featured-wide">
+  <div class="featured-wide-content" onclick="openModal(2)" style="cursor:pointer;">
+    <span class="card-tag" style="color:var(--accent)">Menswear</span>
+    <p class="card-date" style="font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;color:var(--dust)">Mar 10, 2026</p>
+    <h3 class="card-title large">Measure Up, <em>Gentlemen.</em></h3>
+    <p class="card-excerpt">The low-hanging ill-fitting era is over. Saint Laurent's tailored wide-leg suit trouser moment, Harry Styles at the Brits, and the return of the shoulder pad: spring belongs to men who dress well.</p>
+    <a href="#" class="card-link" onclick="openModal(2); return false;">Read the piece →</a>
+  </div>
+  <div class="featured-wide-aside">
+    <div class="aside-article" onclick="openModal(1)" style="cursor:pointer;">
+      <span class="card-tag" style="color:var(--accent);font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;display:block;margin-bottom:10px">Accessories</span>
+      <h4 class="aside-title">Boys!! Get Your <em>Ears Pierced</em></h4>
+      <p class="aside-excerpt">Jacob Elordi's gold hoop, the Salt Burn eyebrow ring — a hoop is the season's most understated power move.</p>
+      <a href="#" class="card-link" onclick="openModal(1); return false;" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px">Read →</a>
+    </div>
+    <div class="aside-article" onclick="openModal(6)" style="cursor:pointer;">
+      <span class="card-tag" style="color:var(--accent);font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;display:block;margin-bottom:10px">Campaigns</span>
+      <h4 class="aside-title">Miss Sixty & The Rise of The Modern Day <em>Marie</em></h4>
+      <p class="aside-excerpt">Bella Hadid in acid wash, a Marie Antoinette updo and pink grainy filters — the brand's comeback is better than expected.</p>
+      <a href="#" class="card-link" onclick="openModal(6); return false;" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px">Read →</a>
+    </div>
+    <div class="aside-article" onclick="openModal(8)" style="cursor:pointer;">
+      <span class="card-tag" style="color:var(--accent);font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;display:block;margin-bottom:10px">Beauty</span>
+      <h4 class="aside-title">URGENT: Serena VDW May Have <em>Been Wrong</em></h4>
+      <p class="aside-excerpt">Gloss is fun, but a lipstick is an identity. The case for finding your signature lip in 2026.</p>
+      <a href="#" class="card-link" onclick="openModal(8); return false;" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px">Read →</a>
+    </div>
+  </div>
+</div>
+
+<!-- RUNWAY SECTION -->
+<div id="runway" class="section-header">
+  <span class="section-label">Runway & Fashion Weeks</span>
+  <div class="section-line"></div>
+  <span class="section-num">03</span>
+</div>
+
+<div class="articles-grid grid-3">
+  <div class="article-card" onclick="openModal(16)">
+    <span class="card-num">01</span>
+    <span class="card-tag">New York</span>
+    <p class="card-date">Oct 18, 2025</p>
+    <h3 class="card-title">New York Fashion <em>Week</em></h3>
+    <p class="card-excerpt">15 debut collections, tariff drama, and Calvin Klein reborn. The season started with a bang.</p>
+    <a href="#" class="card-link" onclick="openModal(16); return false;">Read →</a>
+  </div>
+  <div class="article-card dark" onclick="openModal(15)">
+    <span class="card-num">02</span>
+    <span class="card-tag">Paris</span>
+    <p class="card-date">Oct 20, 2025</p>
+    <h3 class="card-title">Paris Fashion <em>Week</em></h3>
+    <p class="card-excerpt">Jonathan Anderson for Dior, Piccioli's Balenciaga debut earns Anna Wintour's sixth ever standing ovation.</p>
+    <a href="#" class="card-link" onclick="openModal(15); return false;">Read →</a>
+  </div>
+  <div class="article-card blush-bg" onclick="openModal(15+1)">
+    <span class="card-num">03</span>
+    <span class="card-tag">Tribute</span>
+    <p class="card-date">Oct 19, 2025</p>
+    <h3 class="card-title">Giorgio Armani's <em>Final Show</em></h3>
+    <p class="card-excerpt">Lantern-lit floors, long blue dresses, and 50 years of a legacy — the most moving show of the season.</p>
+    <a href="#" class="card-link" onclick="openModal(15+1); return false;">Read →</a>
+  </div>
+</div>
+
+<!-- CULTURE SECTION -->
+<div id="culture" class="section-header">
+  <span class="section-label">Fashion & Culture</span>
+  <div class="section-line"></div>
+  <span class="section-num">04</span>
+</div>
+
+<div class="articles-grid grid-2">
+  <div class="article-card dark" onclick="openModal(3)">
+    <span class="card-num">01</span>
+    <span class="card-tag">AI & Fashion</span>
+    <p class="card-date">Mar 04, 2026</p>
+    <h3 class="card-title large">Is That <em>Miley Cyrus?</em></h3>
+    <p class="card-excerpt">Bleached brows, sunken cheeks, a fake Gucci campaign — AI deepfakes are building an impossible beauty standard, one viral image at a time.</p>
+    <a href="#" class="card-link" onclick="openModal(3); return false;">Read →</a>
+  </div>
+  <div class="article-card" onclick="openModal(4)">
+    <span class="card-num">02</span>
+    <span class="card-tag">TV & Style</span>
+    <p class="card-date">Feb 17, 2026</p>
+    <h3 class="card-title large">The Traitors Style — Is Fashion the True <em>Faithful?</em></h3>
+    <p class="card-excerpt">Cottage-core armour, strategic red jumpers, and Claudia's highland tweed — fashion as psychological warfare on prime time TV.</p>
+    <a href="#" class="card-link" onclick="openModal(4); return false;">Read →</a>
+  </div>
+</div>
+
+<div class="articles-grid grid-3">
+  <div class="article-card blush-bg" onclick="openModal(5)">
+    <span class="card-num">03</span>
+    <span class="card-tag">TV Fashion</span>
+    <p class="card-date">Feb 13, 2026</p>
+    <h3 class="card-title">I Love LA — This Generation's <em>Sex & The City</em></h3>
+    <p class="card-excerpt">Rachel Sennot's Vivienne Westwood mini skirts and Odessa A'Zion's leather rockstar edge: the costume designer deserves a wall of fame spot.</p>
+    <a href="#" class="card-link" onclick="openModal(5); return false;">Read →</a>
+  </div>
+  <div class="article-card" onclick="openModal(11)">
+    <span class="card-num">04</span>
+    <span class="card-tag">Reviews</span>
+    <p class="card-date">Nov 14, 2025</p>
+    <h3 class="card-title">All's Fair, But Are <em>The Reviews?</em></h3>
+    <p class="card-excerpt">Kim Kardashian, Sarah Paulson, and Ryan Murphy's one-liners: a 3/5 star bed-rot binge with surprising addictive qualities.</p>
+    <a href="#" class="card-link" onclick="openModal(11); return false;">Read →</a>
+  </div>
+  <div class="article-card dark" onclick="openModal(12)">
+    <span class="card-num">05</span>
+    <span class="card-tag">Industry</span>
+    <p class="card-date">Oct 24, 2025</p>
+    <h3 class="card-title">Victoria's Secret <em>Fashion Show</em></h3>
+    <p class="card-excerpt">After 6 years away: more diverse, still divisive. Revenue is up 21% — but has society truly moved on?</p>
+    <a href="#" class="card-link" onclick="openModal(12); return false;">Read →</a>
+  </div>
+</div>
+
+<div class="articles-grid grid-2">
+  <div class="article-card" onclick="openModal(13)">
+    <span class="card-num">06</span>
+    <span class="card-tag">Business of Fashion</span>
+    <p class="card-date">Oct 22, 2025</p>
+    <h3 class="card-title large">Celebrity <em>Clothing Brands</em></h3>
+    <p class="card-excerpt">SKIMS vs The Row: one built on viral TikTok hype, one banning phones at shows. Are we buying the product or just the person?</p>
+    <a href="#" class="card-link" onclick="openModal(13); return false;">Read →</a>
+  </div>
+  <div class="article-card blush-bg" onclick="openModal(17)">
+    <span class="card-num">07</span>
+    <span class="card-tag">Opinion</span>
+    <p class="card-date">Aug 04, 2025</p>
+    <h3 class="card-title large">Vogue, AI, and the <em>Wider Effects</em></h3>
+    <p class="card-excerpt">Guess used AI models in Vogue and nobody told us. On creativity, beauty standards, and what's left when even imagination is outsourced.</p>
+    <a href="#" class="card-link" onclick="openModal(17); return false;">Read →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="footer-brand">ALANABO</p>
+    <p class="footer-tagline">Thoughts of a Fashion Addict</p>
+    <p style="font-family:'Space Mono',monospace;font-size:0.58rem;color:rgba(245,240,232,0.5);letter-spacing:0.1em">By Alana — Edinburgh, 2025–2026</p>
+  </div>
+  <div>
+    <p class="footer-sub">Archive</p>
+    <ul class="footer-links">
+      <li><a href="#red-carpet">Red Carpet & Awards</a></li>
+      <li><a href="#trends">Trend Reports</a></li>
+      <li><a href="#runway">Runway & Fashion Weeks</a></li>
+      <li><a href="#culture">Fashion & Culture</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-sub">Read More</p>
+    <ul class="footer-links">
+      <li><a href="https://thoughtsofafashionaddict.substack.com" target="_blank">Substack ↗</a></li>
+      <li><a href="#" onclick="openModal(0);return false;">Latest: Met Monday</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">
+    <span>© 2026 Alanabo — All articles by Thoughts of a Fashion Addict</span>
+    <span>Edinburgh, Scotland</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeOnBackdrop(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕ Close</button>
+    <span class="modal-tag" id="modalTag"></span>
+    <p class="modal-date" id="modalDate"></p>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <hr class="modal-divider">
+    <div class="modal-body" id="modalBody"></div>
+    <a class="modal-substack" id="modalLink" href="#" target="_blank">Read on Substack ↗</a>
+  </div>
+</div>
+
+<script>
+const articles = [
+  {
+    tag: "Latest — Met Gala",
+    date: "May 05, 2026",
+    title: "Mediocre Met Monday",
+    link: "https://thoughtsofafashionaddict.substack.com/p/mediocre-met-monday",
+    body: `<p>If you or someone you know is a fashion fanatic you would know that yesterday was one of the most important events of a fashion lover's year. The Met Gala. The theme of this year's red carpet was 'costume art', to coincide with the celebration of the Metropolitan museum's Costume Institute curated by Andrew Bolton. This theme gave the celebs a broad scope for their outfits — but what they chose was… interesting.</p>
+<p>From following the awards shows earlier in the year I was expecting the A listers to continue the traditional glamour trend that they favoured. But, I didn't think some of these looks were executed in the most glamorous way for such a prestigious and iconic evening. The interpretation of 'costume' was maybe taken too literally, resulting in some looks appearing tacky rather than artistic — but not all of them.</p>
+<p>Let's start positively. There was one celeb who stole the show — and many other fashion fans are agreeing. Emma Chamberlain floated through the paparazzi in a long, flowing dress that mimicked strokes of oil paint. The top was a sheer mesh with long sleeves, joining the train of her dress on the floor. At her chest the yellow oil paint strokes began, sliding around her stomach and joined by light sage green strokes with blue intertwined as the dress fell into a swirling, colourful, pleated skirt. Her nails: nude with a brush-stroke deep blue french tip pulling the whole look together. Unique, chic, and elegant.</p>
+<p>I find it funny how much time the Kardashian sisters spend planning their Met looks, just for them to show up in very similar dresses every year. Kim's structured cinched waist and bust, this year swapping a pencil skirt for an open slit and diamonds for a bright orange. Kylie similarly structured. Even Kendall — who previously found something more original — seemed to have trusted her sisters' interpretation this year.</p>
+<p>On to the men. Bad Bunny won best dressed for me. A full black Zara suit (a nod to Galliano's new tenure at the fast fashion brand), a large black bow at the neck — and a prosthetic face turning him into an older version of himself, complete with a chic cane. Suave, sophisticated, and fully on theme. 364 days until the next one.</p>`
+  },
+  {
+    tag: "Accessories & Menswear",
+    date: "Apr 01, 2026",
+    title: "Boys!! Get Your Ears Pierced",
+    link: "https://thoughtsofafashionaddict.substack.com/p/boys-get-your-ears-pierced",
+    body: `<p>A hoop, a stud, an eyebrow piercing — the men of fashion are improving their accessories game once again with a little bit of bling. Jacob Elordi seems to be at the forefront of this trend: his eyebrow piercing in Salt Burn in 2024, and now his singular gold hoop in Wuthering Heights. Not to mention Hollywood's favourite heartthrob Hudson Williams from Heated Rivalry with both ears pierced.</p>
+<p>Where women's fashion is returning to 2016-esque pastel yet bright colours, the men are trying to find an equivalent to level up their fashion game. The piercing seems to be the perfect option — somewhat subtle yet says everything about how they want to present themselves. Not so self-conscious of their masculinity to dare into androgyny, but not actually at risk of causing any controversy in their day-to-day dressing.</p>
+<p>The resurgence of this understated accessory having such an androgynous air seems ironic considering it was originally used as a symbol of masculinity over 5,000 years ago. But maybe a piercing is the epitome of masculinity — these men being comfortable enough in their manliness to lean into a bit of bling. The male piercing suggests a guy's interest in fashion: they want something that elevates their look in a subtle way, as messy minimalism is the new maximalism. I personally am all for the trend.</p>`
+  },
+  {
+    tag: "Menswear Trends",
+    date: "Mar 10, 2026",
+    title: "Measure up, Gentlemen.",
+    link: "https://thoughtsofafashionaddict.substack.com/p/measure-up-gentlemen",
+    body: `<p>The trend cycle has repeated once again. We have moved past the low hanging, ill-fitting jeans and t-shirts of the 2000s. Make space for tailoring. The fellas are taking time and considering their appearance more deeply, and are finding clothes that fit right for them.</p>
+<p>Harry Styles graced us with a classy yet cool tailored outfit at The Brits where he performed for the first time in 3 years. Black, wide leg, high rise suit trousers with broken white pin stripes. A pale lime green shirt tucked neatly in, a grey striped tie, and on the carpet — a matching double-crested oversized blazer with obvious shoulder pads. Finished with his short hair, full moustache look — very Brad Pitt, and very copied by other A-listers.</p>
+<p>Saint Laurent put heavy emphasis on tailored menswear in his Fall '26 show — wide leg suit trousers, tight sheer vests, and blazers with large silhouettes in neutral colours, suggesting a movement towards understated chic.</p>
+<p>If you're liking this trend: start with a classic pair of wide leg suit trousers, basic tighter-fitting plain t's or vests, a pair of brown or black loafers or brogues, and a shoulder-padded blazer. The perfect way to look edgier while still looking put together — and could not be better for spring.</p>`
+  },
+  {
+    tag: "AI & Beauty Standards",
+    date: "Mar 04, 2026",
+    title: "Is That Miley Cyrus?",
+    link: "https://thoughtsofafashionaddict.substack.com/p/is-that-miley-cyrus",
+    body: `<p>Miley Cyrus has taken on an all-new look as of late. Bleached brows, exaggerated cheekbones, slick wet dark hair and the Hollywood hollowed-out cheeks look. She debuted this new look in a new Gucci Flora campaign that started circulating in autumn last year.</p>
+<p>Except this wasn't Miley Cyrus. These images were actually created by AI — contributing to an unattainable beauty standard growing online. The level of realism that these AI image generators can create is making it even harder to work out what is real and what is not.</p>
+<p>But it is not just rogue AI users manipulating looks in this way. Last Summer Guess created an AI ad published in the August edition of Vogue US — a perfect-looking model that it is not possible for anyone to actually look like. Even down to fans hating on Billie Eilish for an outfit she wore to the Met Gala — except it wasn't a dress she wore, because she wasn't there.</p>
+<p>I personally am very against the use of AI in fashion in this way. It undermines celebrities and their online image, ruins our perception of self and increases our expectations of what we should look like. After making so much progress around body positivity, these AI images are sending us back decades.</p>`
+  },
+  {
+    tag: "TV & Style",
+    date: "Feb 17, 2026",
+    title: "The Traitors Style — Is Fashion the True Faithful?",
+    link: "https://thoughtsofafashionaddict.substack.com/p/the-traitors-style-is-fashion-the",
+    body: `<p>Reflecting on the finale of this season of The Traitors UK, I realise that I found myself analysing every element of the contestants on my screen — much like those in the show did. What I have found so interesting is that subconsciously those playing allow their opinions of each other to be swayed by their style and appearance.</p>
+<p>Take Stephen, a Traitor who has repeatedly been under fire yet always avoids the votes. His light-coloured cottage-core aesthetic — the armour of Ken-camp clothes — makes those around him less likely to suspect him. The same goes for Jessie: her child-like orange and yellow colour scheme meant people were less likely to listen to her when it mattered most.</p>
+<p>Interestingly, Rachel also seemed to move towards the primary school teacher aesthetic. But when she knew the attack was coming her way she switched it up entirely — the dungarees and colourful tops replaced with a sleek updo and a deep red off-the-shoulder jumper. More professional looking, more strategic. She stayed in; Harriet (the faithful) was banished.</p>
+<p>Finally, even the show's creators seem to have been carefully considering the clothing — dressing Claudia in highlands chic tartan and tweed despite the hot weather. This show has become a great example of how multifaceted fashion is.</p>`
+  },
+  {
+    tag: "TV Fashion",
+    date: "Feb 13, 2026",
+    title: "I Love LA — This Generation's Sex & The City",
+    link: "https://thoughtsofafashionaddict.substack.com/p/i-love-la-this-generations-sex-and",
+    body: `<p>In November 2025 the new hit show 'I Love LA' hit our screens. Created by and starring Rachel Sennot alongside up-coming IT girl Odessa A'Zion, this comedy explores the new dynamics of a friend group brought back together after years apart — and it's being thought of as this generation's Gossip Girl or Sex and The City. The fashion is BIG.</p>
+<p>Sennot's character Maia can be seen mostly in colourful little dresses, or mini skirts and shirts, giving messy chic in her balance between work and going-out outfits. A personal favourite look of mine is from episode six: a white Vivienne Westwood vest embellished by brown buttons down the front, with a red and black tartan mini skirt and black and white patchwork Valentino chunky heels. With gold cherry earrings and brown structured handbag slumped casually in the crook of her arm as she struts across the beaches of LA.</p>
+<p>Maia's outfits look more carefully curated than A'Zion's character Tallulah, reflecting the effortlessly chic energy Tallulah has and that Maia is just incapable of reaching. Tallulah rocks more leather, darker colours, and has a silver diamanté septum piercing that immediately gives all her boho style outfits a rockstar edge.</p>
+<p>Casting directors knew what they were doing including Leighton Meester in the show. Christina Flannery, the show's costume designer, should go up on the TV show stylists wall of fame alongside Patricia Field and Eric Daman, and I cannot wait to see the looks for season 2.</p>`
+  },
+  {
+    tag: "Campaigns",
+    date: "Jan 19, 2026",
+    title: "Miss Sixty and The Rise of The Modern Day Marie",
+    link: "https://thoughtsofafashionaddict.substack.com/p/miss-sixty-and-the-rise-of-the-modern",
+    body: `<p>Bella Hadid is the new face of Miss Sixty. This women's denim brand had fallen under the radar as of late, but are back and biting with their latest campaign. Think a hazy rose gold wash, think princess and the pea mattresses, think a Marie Antoinette style bleached blonde updo. The company who have not received much media buzz since the early 2000s have found the perfect balance between coquette style pastels and the edgier y2k fashion trending at the moment. Feminine, yet rebellious. Elegant, yet edgy.</p>
+<p>The first photo saw Hadid dressed in a pastel pink leather jacket buttoned only at the top and a pair of wide leg low-rise acid wash jeans on a pile of floral pattern mattresses. Captioned 'Like it's 1789', throwing us into this anachronistic fairytale world. The outfit paired with pointed laced heels reminiscent of Manolo Blahnik's collection for Sophia Coppola's Marie Antoinette — paired with the blonde updo that screams 'let them eat cake'.</p>
+<p>This muted pastel colour scheme is blowing up at the minute: the pastel lip combos, grey and baby blue eyeshadows, King Kylie style pastel hair colours. But this time around it is doing so in a chicer, less kitsch way. I am loving this trend and have been scouring the internet to find pieces that fit with what Gabriel Moses created and with the overall movement.</p>`
+  },
+  {
+    tag: "Golden Globes",
+    date: "Jan 17, 2026",
+    title: "Celebs Are Dressing More Traditionally… and Acting it Too?",
+    link: "https://thoughtsofafashionaddict.substack.com/p/celebs-are-dressing-more-traditionally",
+    body: `<p>Awards season has BEGUN and the celebs are looking better than ever. On the 11th of January Nikki Glaser hosted the Golden Globes at the Beverly Hilton for the second year in a row. Following on from the elegance of the Critics Choice Awards, stylists have chosen to stick with old-school glamour, leading to an overall return to how awards shows should be attended.</p>
+<p>Floor length gowns and dapper suits graced the red carpet. My personal favourite look had to be Emily Blunt in Louis Vuitton and Jimmy Choo — a white, structured material off one shoulder, embellished with diamanté buttons asymmetrically going along her covered arm. This structured top half sat on top of a sleek, fitted, floor-length skirt. Her hair styled in a glamorous updo revealing matching earrings. Teasing us with a glimpse into her character's style in the much anticipated Devil Wears Prada sequel.</p>
+<p>Love seems to be in the air amongst the celebs this year, with a return to attending these awards shows with a partner. A-lister couples included Timothée Chalamet and Kylie Jenner, Benny Blanco and Selena Gomez, Adam Brady and Leighton Meester, amongst others. Maybe a boyfriend has become the perfect accessory — regardless of what Vogue says.</p>
+<p>The new-style traditional energy that celebrities are bringing to this awards season heightened the drama of the shows, and is giving them a new energy that was definitely needed.</p>`
+  },
+  {
+    tag: "Beauty",
+    date: "Jan 12, 2026",
+    title: "URGENT: Serena VDW May Have Been Wrong",
+    link: "https://thoughtsofafashionaddict.substack.com/p/urgent-serena-vdw-may-have-been-wrong",
+    body: `<p>If, like me, Gossip Girl was your introduction to the dream of a fashionable life on the Upper East Side, you know the iconic line from Miss Van Der Woodsen herself: lipstick lasts longer but gloss is more fun. I fear our girl Serena was a little closed-minded when she instilled this wisdom upon us, as she clearly wasn't aware of the importance of a lipstick.</p>
+<p>A staple lip colour can define a person's look: Taylor Swift's classic red, Claudia Winkleman's nude, Lorde's Pure Heroine purple — they become part of their brand. Recently lipsticks are becoming more popular: particularly MAC Cosmetics' cool-toned nudes for smokey makeup looks, and bold reds with no mascara.</p>
+<p>An increase in lipstick sales usually indicates a lack of financial certainty amongst consumers — and looking at the state of the global economy currently, this fashion-based indicator reigns true once again. Still, I'm loving this trend. For cool undertones try berry reds and purples or mauve-toned nudes — avoid orange-based reds or pinks with too much warmth. If you have more colour in your skin, try peaches and corals, or warm browns. A moisturising lipstick is always nicer in the cold, but a matte lasts longer.</p>
+<p>Finding your ideal lipstick is the best way to build your own staple look and seem instantly chic. Even on those days where the bare face, statement lip combo has been flooding everyone's For You Page.</p>`
+  },
+  {
+    tag: "Critics Choice Awards",
+    date: "Jan 05, 2026",
+    title: "Critics Choice Awards Hint At Celebs Returning to Elegance for 2026",
+    link: "https://thoughtsofafashionaddict.substack.com/p/critics-choice-awards-hint-at-celebs",
+    body: `<p>Happy New Year fashion lovers, the stars are out and last night the awards season began with the Critics Choice Awards hosted at Barker Hanger. There has been a stylish step-up on the red carpet this year, seeing a return to more traditional elegance to open this year's round of award shows, signalling that this may be the trend for the rest of the season.</p>
+<p>From Jacob Elordi in an all-black Bottega Veneta suit — tie included — to Mia Goth in a classic off-the-shoulder, off-white Dior gown, it was clear that all the A-listers' stylists got the same memo. Personal favourite looks have to be Paul Mescal's suave all-black Gucci suit (switching out a shirt for a black t-shirt and adding a cummerbund for refinement), and Eva Victor's oversized black Ferragamo suit with high shoulder pads tied at the waist with black silk.</p>
+<p>But best dressed has to go to Rose Byrne. A floor-length black dress: rows of mesh intertwined with lines of black fabric, a dropped waist falling into a black ruffled skirt over a longer pleated train. Coupled with a diamanté statement ring and drop earrings, her updo epitomised classic elegance. Valentino — hence the sophistication.</p>
+<p>Winners last night included Timothée Chalamet as Best Actor for Marty Supreme, Jessie Buckley as Best Actress for Hamnet, and Paul Thomas Anderson as Best Director for One Battle After Another. Stay tuned to see whether the Golden Globes panel agree with the critics.</p>`
+  },
+  {
+    tag: "CFDA Awards",
+    date: "Nov 17, 2025",
+    title: "Ralph Lauren Takes Gold For CFDA Awards",
+    link: "https://thoughtsofafashionaddict.substack.com/p/ralph-lauren-takes-gold-for-cfda",
+    body: `<p>Across the pond, on the 3rd November the CFDA held their 44th annual awards ceremony, hosted by Teyana Taylor, recognising designers from designer of the year to innovation and media. The ceremony was hosted by Amazon Fashion at the American Museum of Natural History, with no shortage of A-listers attending.</p>
+<p>Nominees for American Womenswear Designer of the Year were Wes Gordon for Carolina Herrera, Rachel Scott for Diotima, Daniella Kallmeyer, and Ralph Lauren for Tory Burch. It was Lauren himself who took home the award for his classy blue and brown office chic looks embellished with buttons and slim point heels.</p>
+<p>Thom Browne was awarded American Menswear Designer of the Year — his grey, white and red plaid suits and androgynous skirts-on-men looks winning him the accolade. While narrowly missing out on menswear, the Olsen twins won American Accessory Designer of the Year for their signature quiet luxury handbag designs.</p>
+<p>Best dressed that evening had to be model Alex Consani in a floor-length black Michael Kors dress with a black feather jacket and two gold Tiffany cuffs. Other notable looks include Rihanna in head to toe Chanel — a navy blue asymmetrical trench coat, white pleated trousers and black pointed loafers. Effortless, powerful, immaculate.</p>`
+  },
+  {
+    tag: "TV Reviews",
+    date: "Nov 14, 2025",
+    title: "All's Fair, But Are The Reviews?",
+    link: "https://thoughtsofafashionaddict.substack.com/p/alls-fair-but-are-the-reviews",
+    body: `<p>Controversy is nothing new for Kim Kardashian. Her latest endeavour sees her starring in the new Disney+ show All's Fair — is this show as bad as the critics are saying, or is her notoriety dragging the drama down?</p>
+<p>The 9-part series experienced a wave of backlash due not only to Kardashian starring, but also for the poor writing and lack of passionate acting. The show follows three female divorce lawyers who leave a large, male-dominated firm to start their own high-end practice. A high level of online buzz preceded launch following the cast list and press tour clips showing a fun friendship between Kardashian and Sarah Paulson — alongside Glenn Close, Niecy Nash and Naomi Watts.</p>
+<p>After watching the first two episodes I found myself disappointed by the low-grade quality of the acting and the predictable nature of the plot twists. The writing seems surface level, making the acting — even from the more qualified actors — appear shallow. Casting Kim Kardashian definitely did not aid this, as she has played the same strong, well-styled, rich female lawyer in both All's Fair and American Psycho.</p>
+<p>But despite all this there does still seem to be something addictive about the show. In the same way that The Kardashians has gained a large audience due to society's love of frivolous reality drama, I find myself waiting eagerly to find out what will happen next. 3/5 stars — the perfect bed-rot binge watch, but the poor execution caps it there.</p>`
+  },
+  {
+    tag: "Industry",
+    date: "Oct 24, 2025",
+    title: "Victoria's Secret Fashion Show",
+    link: "https://thoughtsofafashionaddict.substack.com/p/victorias-secret-fashion-show",
+    body: `<p>After taking a 6-year hiatus the Victoria's Secret show returned for a second year in a row. This was the first show for new executive designer Adam Selman, giving him only a few months to prepare. The show was opened by a pregnant Angel Jasmin in a gold diamanté dress — setting the tone for a more inclusive group of models compared to Edward Razek's era. With performances from Madison Beer, TWICE and Missy Elliot, the show hoped to boost sales after a dry spell.</p>
+<p>The revenue of Victoria's Secret fell from $3.2Bn in 2001 to $2.08Bn in 2023. Selman had clearly done his research by including a more diverse range of models — in terms of nationality, body type and ability — but it was unclear whether this came across as sincere or performative.</p>
+<p>The concept of underwear modelling is hard to present in the right way: the line between empowering women and sexualising femininity is thin. Is a man creating a show of women modelling underwear not just another way of controlling the way women present themselves?</p>
+<p>However, the turnout of stars — Sarah Jessica-Parker, Law Roach, Jodie Turner-Smith, Chloë Sevigny — and almost 9.8k YouTube streams suggests demand is still there. The brand's revenue has risen by 21% since the show's return. Controversial or not — it seems to be sticking around.</p>`
+  },
+  {
+    tag: "Business of Fashion",
+    date: "Oct 22, 2025",
+    title: "Celebrity Clothing Brands",
+    link: "https://thoughtsofafashionaddict.substack.com/p/celebrity-clothing-brands",
+    body: `<p>In order to stay relevant in the ever-changing world of media, celebs these days need more than just celebrity hype. From Kim and Kylie launching SKIMS and Khy, to the Olsen twins leaving childhood acting behind for The Row — are these brands actually worth the money, or are we all just buying into the celebrity image even more?</p>
+<p>Since the launch of SKIMS in 2019 the brand has gained immense attention, valued at $4Bn in 2023 after its bodysuits went viral on TikTok. But is the viral soft lounge long slip dress (£86) worth it? Newer brands such as WeAreTala sell a very similar item for £20 less and have an eco-friendly pledge. What is undeniably clear is that the trend started with Kardashian, and the high street followed.</p>
+<p>In comparison, the Olsen twins at The Row seem to have infiltrated the fashion industry in a very different way. Clever marketing campaigns — banning mobile devices in their F/W show in Paris — built buzz contrastingly to Kardashian's tactics. What makes The Row so different is its emphasis on quiet luxury: there aren't even logos on their products, but everyone knows when there's a Row bag in the room.</p>
+<p>The success of these businesses suggests that despite the high prices people are still buying into them — and the main point of difference to other companies is the celebrity faces associated. Is this exploitative of the general public? Or maybe the celebs themselves are being exploited by clever venture capitalists? Either way, the coveted factor remains.</p>`
+  },
+  {
+    tag: "Paris Fashion Week",
+    date: "Oct 20, 2025",
+    title: "Paris Fashion Week",
+    link: "https://thoughtsofafashionaddict.substack.com/p/paris-fashion-week",
+    body: `<p>With the biggest fashion month of the year having drawn to a close it would be wrong to ignore the spring/summer collections shown in Paris. As we also saw in New York there has been a shift in the fashion world with 14 debut collections being shown — Jonathan Anderson for Dior, Duran Lantink for Jean Paul Gaultier and Pierpaolo Piccioli for Balenciaga amongst them.</p>
+<p>Key trends include large structures and bold colours. Chanel showed boxy suits in browns, reds and beiges, and striking skirts covered in feathers that trailed behind the models. Thom Browne followed suit with dresses of large structure, deconstructed suit jackets and platform shoes in greys, yellows and greens — with alien heads on some looks creating a comedic sci-fi fantasy feel.</p>
+<p>Chemena Kamali's classic collection for Chloé incorporated signature lace, silk and elegance while bringing in more brightly coloured floral patterns. Maison Margeila experimented with interesting facial accessories — metal spikes holding models' mouths open — alongside oversized suits, leather jackets and double denim, accompanied by an orchestra of 61 children referencing the 1989 Margeila show.</p>
+<p>But the moment of the week had to be the reward of a sixth standing ovation from Anna Wintour for Piccioli's debut collection for Balenciaga. This became one of only six shows Wintour has ever stood for, proving just how outstanding the show was. Paris fashion week ended with a bang.</p>`
+  },
+  {
+    tag: "Tribute",
+    date: "Oct 19, 2025",
+    title: "Giorgio Armani's Final Show",
+    link: "https://thoughtsofafashionaddict.substack.com/p/giorgio-armanis-final-show",
+    body: `<p>A lantern-lit floor, the cream columns of the prestigious Pinacoteca di Brera art gallery, draped off-white curtains and the glistening sparkle of long blue dresses set the scene for Giorgio Armani's tribute and final show on 28th September. After the shock to the fashion world of losing one of the most influential designers of the century just three weeks before the show, his team ensured his memory was upheld by continuing with the celebrations of 50 years of Armani.</p>
+<p>The designs incorporated traditional Armani elements: relaxed-fit suits, collarless shirts and muted colours to uphold the timeless, understated minimalism that gives the brand its elegance. Standout styles were the reintroduction of larger and more interesting buttons, sheer tops and asymmetrical embellishments.</p>
+<p>Armani started his work in fashion in 1957 after dropping out of university. After completing military service in Milan, he fell in love with idealised beauty in the Milanese cinemas and started designing window displays for La Rinascente. One of the most influential moments for the brand was when Richard Gere was dressed in head-to-toe Armani for his role in American Gigolo in 1980, catapulting the brand's fame and making the company global.</p>
+<p>Giorgio Armani revolutionised the industry by turning against trends and favouring his own aesthetic — coining the t-shirt under a relaxed-fit suit, deconstructed tailoring, and dressing women in this androgynous way. His legacy will live on in his designs and his fashion house for years to come.</p>`
+  },
+  {
+    tag: "New York Fashion Week",
+    date: "Oct 18, 2025",
+    title: "New York Fashion Week",
+    link: "https://thoughtsofafashionaddict.substack.com/p/new-york-fashion-week",
+    body: `<p>The fashion world were hanging off the edge of their front row seats at the prospect of this year's spring/summer New York Fashion Week. The announcement of 15 debut collections for creative directors from Gucci to Maison Margeila and Versace, as well as it being the first fashion week since Chloe Malle was appointed as Anna Wintour's successor as Head of Editorial Content at Vogue, meant that this year was one you wouldn't want to miss.</p>
+<p>Rachel Scott was the first to debut a collection this season, after only being announced as Proenza Schouler's new creative director on the 2nd of September — starting the week as it meant to go on. The most influential shows included Nicholas Aburn's debut show for Area, holding day and night in tension through his designs; Veronica Leoni's first show for Calvin Klein — elevating the brand's basic look, redefining their space in the fashion world; and the polished yet effortless Michael Kors show, using fringing and light colours to evoke images of the coast in the city.</p>
+<p>Celebrity sightings included Demi Lovato and Solange Knowles at the Luar show, Elle Fanning at Coach, Pamela Anderson at Toteme, and Christopher Briney at Calvin Klein in head-to-toe CK — a two-piece black suit, silver chain necklace and black loafers (not to mention the well-placed hem of the iconic CK boxers).</p>
+<p>This year's NYFW does not come without its challenges. The first since Trump's global tariffs, the taxes caused many designers to cut or alter looks. As if the fashion industry wasn't already competitive — the addition of these tariffs is pushing smaller designers further to the sidelines, while the giants barely feel the pinch.</p>`
+  },
+  {
+    tag: "Opinion — AI",
+    date: "Aug 04, 2025",
+    title: "Vogue and AI, and The Wider Effects of It",
+    link: "https://thoughtsofafashionaddict.substack.com/p/vogue-and-ai-and-the-wider-effects",
+    body: `<p>As someone who has always been fascinated by the world of fashion, and the gorgeous and intricate visuals that often come along with physical forms of fashion media, reading that Vogue has allowed AI models to be integrated into ad campaigns in the magazine deeply upset me. If robots are taking over even the beauty of creativity — what does this leave for us?</p>
+<p>Vogue received backlash after it revealed that the models used in Guess' recent ad campaign were generated using AI. This has made me consider the rise of AI in the fashion industry, and whether allowing technology to have such a large influence even in creative areas of life is beneficial or detrimental to humanity. What space is left for human input if even creativity is overtaken by robots?</p>
+<p>I personally am not fully against the introduction of AI to society — I have found multiple helpful uses for it such as helping me organise my weekly schedule. However, we need to find ways to blend the technological world with the human world: have creativity be aided by technology, rather than allowing it to take over entirely.</p>
+<p>More widely it also forced me to consider what Vogue is putting in their pages these days. The realisation that the columns of their writers are steadily being filled more largely with brain-rot, presumably in an attempt to remain relevant, is forcing them to lose the prestige that initially drew in its readers. What also has to be considered as AI is introduced in the form of models is the unattainable beauty standards it brings with it. Pore-less skin, long blonde hair, an hourglass figure — not achievable for most women, and further supporting the movement away from natural beauty. What seemed to be a harmless ad campaign could be having a much more detrimental effect than first assumed.</p>`
+  }
+];
+
+function openModal(index) {
+  const a = articles[index];
+  document.getElementById('modalTag').textContent = a.tag;
+  document.getElementById('modalDate').textContent = a.date;
+  document.getElementById('modalTitle').textContent = a.title;
+  document.getElementById('modalBody').innerHTML = a.body;
+  document.getElementById('modalLink').href = a.link;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeOnBackdrop(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
